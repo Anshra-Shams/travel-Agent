@@ -1,9 +1,9 @@
 <x-admin-layout>
 
-    <div class="p-6">
+    <div class="p-4 sm:p-6">
 
         <!-- Header -->
-        <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 
             <div>
                 <h1 class="text-2xl font-bold text-slate-800">
@@ -38,45 +38,45 @@
 
             <div class="overflow-x-auto">
 
-                <table class="min-w-full divide-y divide-slate-200">
+                <table class="w-full divide-y divide-slate-200">
 
                     <thead class="bg-slate-50">
 
                         <tr>
 
-                            <th class="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            <th class="px-3 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                                 Flight
                             </th>
 
-                            <th class="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            <th class="px-3 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                                 Airline
                             </th>
 
-                            <th class="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            <th class="px-3 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                                 Route
                             </th>
 
-                            <th class="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            <th class="px-3 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                                 Departure
                             </th>
 
-                            <th class="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            <th class="px-3 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                                 Class
                             </th>
 
-                            <th class="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            <th class="px-3 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                                 Seats
                             </th>
 
-                            <th class="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            <th class="px-3 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                                 Price
                             </th>
 
-                            <th class="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            <th class="px-3 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                                 Status
                             </th>
 
-                            <th class="px-5 py-4 text-right text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            <th class="px-3 py-3.5 text-right text-xs font-semibold uppercase tracking-wider text-slate-500">
                                 Actions
                             </th>
 
@@ -92,7 +92,7 @@
                             <tr class="transition hover:bg-slate-50">
 
                                 <!-- Flight Number -->
-                                <td class="whitespace-nowrap px-5 py-4">
+                                <td class="whitespace-nowrap px-3 py-3.5">
 
                                     <div class="font-semibold text-slate-800">
                                         {{ $flight->flight_number }}
@@ -102,15 +102,15 @@
 
 
                                 <!-- Airline -->
-                                <td class="whitespace-nowrap px-5 py-4 text-sm text-slate-600">
+                                <td class="whitespace-nowrap px-3 py-3.5 text-sm text-slate-600">
                                     {{ $flight->airline }}
                                 </td>
 
 
                                 <!-- Route -->
-                                <td class="whitespace-nowrap px-5 py-4">
+                                <td class="px-3 py-3.5">
 
-                                    <div class="flex items-center gap-2 text-sm">
+                                    <div class="flex flex-wrap items-center gap-1.5 text-sm">
 
                                         <span class="font-medium text-slate-700">
                                             {{ $flight->departure_from }}
@@ -130,7 +130,7 @@
 
 
                                 <!-- Departure -->
-                                <td class="whitespace-nowrap px-5 py-4 text-sm text-slate-600">
+                                <td class="whitespace-nowrap px-3 py-3.5 text-sm text-slate-600">
 
                                     @if($flight->departure_at)
                                         {{ $flight->departure_at->format('d M Y, h:i A') }}
@@ -142,9 +142,9 @@
 
 
                                 <!-- Class -->
-                                <td class="whitespace-nowrap px-5 py-4">
+                                <td class="whitespace-nowrap px-3 py-3.5">
 
-                                    <span class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+                                    <span class="rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
                                         {{ $flight->class }}
                                     </span>
 
@@ -152,41 +152,41 @@
 
 
                                 <!-- Seats -->
-                                <td class="whitespace-nowrap px-5 py-4 text-sm text-slate-600">
+                                <td class="whitespace-nowrap px-3 py-3.5 text-sm text-slate-600">
                                     {{ $flight->total_seats }}
                                 </td>
 
 
                                 <!-- Price -->
-                                <td class="whitespace-nowrap px-5 py-4 text-sm font-semibold text-slate-700">
+                                <td class="whitespace-nowrap px-3 py-3.5 text-sm font-semibold text-slate-700">
                                     Rs. {{ number_format($flight->price, 2) }}
                                 </td>
 
 
                                 <!-- Status -->
-                                <td class="whitespace-nowrap px-5 py-4">
+                                <td class="whitespace-nowrap px-3 py-3.5">
 
                                     @if($flight->status === 'Scheduled')
 
-                                        <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                                        <span class="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">
                                             Scheduled
                                         </span>
 
                                     @elseif($flight->status === 'Confirmed')
 
-                                        <span class="rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
+                                        <span class="rounded-full bg-green-50 px-2.5 py-1 text-xs font-semibold text-green-700">
                                             Confirmed
                                         </span>
 
                                     @elseif($flight->status === 'Cancelled')
 
-                                        <span class="rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-700">
+                                        <span class="rounded-full bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700">
                                             Cancelled
                                         </span>
 
                                     @else
 
-                                        <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                                        <span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
                                             Completed
                                         </span>
 
@@ -196,17 +196,17 @@
 
 
                                 <!-- Actions -->
-                                <td class="whitespace-nowrap px-5 py-4 text-right">
+                                <td class="whitespace-nowrap px-3 py-3.5 text-right">
 
-                                    <div class="flex justify-end gap-2">
+                                    <div class="flex justify-end gap-1.5">
 
                                         <a href="{{ route('flights.show', $flight) }}"
-                                           class="rounded-lg bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-200">
+                                           class="rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200">
                                             View
                                         </a>
 
                                         <a href="{{ route('flights.edit', $flight) }}"
-                                           class="rounded-lg bg-sky-50 px-3 py-2 text-xs font-semibold text-sky-700 hover:bg-sky-100">
+                                           class="rounded-lg bg-sky-50 px-2.5 py-1.5 text-xs font-semibold text-sky-700 hover:bg-sky-100">
                                             Edit
                                         </a>
 
@@ -218,7 +218,7 @@
                                             @method('DELETE')
 
                                             <button type="submit"
-                                                    class="rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-100">
+                                                    class="rounded-lg bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100">
                                                 Delete
                                             </button>
 

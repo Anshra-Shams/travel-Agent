@@ -15,11 +15,6 @@
                 </p>
             </div>
 
-            <a href="{{ route('packages.create', $serviceType) }}"
-               class="inline-flex items-center px-4 py-2.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700">
-                + Add Package
-            </a>
-
         </div>
 
         {{-- Success Message --}}

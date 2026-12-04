@@ -66,14 +66,14 @@
         {{-- PAGE HEADER --}}
         {{-- ========================================= --}}
 
-        <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 
             <div>
                 <h1 class="text-2xl font-bold text-gray-900">
                     Services
                 </h1>
 
-                <p class="mt-1 text-sm text-gray-500">
+                <p class="mt-0.5 text-sm text-gray-500">
                     Browse travel services and manage customer requirements.
                 </p>
             </div>
@@ -81,7 +81,7 @@
             <button
                 type="button"
                 @click="showAddModal = true"
-                class="inline-flex items-center justify-center gap-2 rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2"
+                class="inline-flex items-center justify-center gap-2 rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2"
             >
                 <svg
                     class="h-4 w-4"
@@ -107,7 +107,7 @@
         {{-- SERVICE CARDS --}}
         {{-- ========================================= --}}
 
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
             @forelse ($results as $item)
 
@@ -117,33 +117,33 @@
                 @endphp
 
                 <div
-                    class="group relative flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+                    class="group relative flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
                 >
 
                     {{-- ========================================= --}}
                     {{-- SERVICE HEADER --}}
                     {{-- ========================================= --}}
 
-                    <div class="p-5">
+                    <div class="p-4 pb-3">
 
-                        <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
 
                             <div class="flex min-w-0 items-center gap-3">
 
                                 <span
-                                    class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl {{ $meta['icon_bg'] }} text-2xl"
+                                    class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl {{ $meta['icon_bg'] }} text-2xl"
                                 >
                                     {{ $type->icon }}
                                 </span>
 
                                 <div class="min-w-0">
 
-                                    <h2 class="truncate text-base font-bold text-gray-900">
+                                    <h2 class="truncate text-lg font-bold text-gray-900">
                                         {{ $type->name }}
                                     </h2>
 
                                     <span
-                                        class="mt-1 inline-flex items-center rounded-full {{ $meta['badge'] }} px-2 py-0.5 text-[10px] font-semibold ring-1 ring-inset {{ $meta['ring'] }}"
+                                        class="mt-0.5 inline-flex items-center rounded-full {{ $meta['badge'] }} px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset {{ $meta['ring'] }}"
                                     >
                                         {{ $item['customerCount'] }}
 
@@ -156,7 +156,7 @@
 
                             @if($type->status === 'active')
 
-                                <span class="inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200">
+                                <span class="inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200">
 
                                     <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
 
@@ -166,7 +166,7 @@
 
                             @else
 
-                                <span class="inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-gray-100 px-2 py-1 text-[10px] font-semibold text-gray-600 ring-1 ring-inset ring-gray-200">
+                                <span class="inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-600 ring-1 ring-inset ring-gray-200">
 
                                     <span class="h-1.5 w-1.5 rounded-full bg-gray-400"></span>
 
@@ -178,34 +178,36 @@
 
                         </div>
 
-                        <p class="mt-4 text-xs leading-5 text-gray-500">
-                            {{ $type->description }}
-                        </p>
+                        @if($type->description)
+                            <p class="mt-2 truncate text-sm text-gray-600" title="{{ $type->description }}">
+                                {{ $type->description }}
+                            </p>
+                        @endif
 
                     </div>
 
 
                     {{-- ========================================= --}}
-                    {{-- COMPONENTS BOX --}}
+                    {{-- COMPONENTS & PACKAGES --}}
                     {{-- ========================================= --}}
 
-                    <div class="mx-4 mb-4 overflow-hidden rounded-2xl border-2 border-sky-200 bg-gradient-to-br from-sky-50 to-white shadow-sm">
+                    <div class="space-y-2.5 px-4 pb-3">
 
-                        {{-- Components Header --}}
+                        {{-- Components Box --}}
 
-                        <div class="border-b border-sky-100 bg-sky-50 px-4 py-3">
+                        <div class="rounded-xl border border-sky-200 bg-sky-50/60 p-3">
 
-                            <div class="flex items-center justify-between gap-3">
+                            <div class="mb-2 flex items-center justify-between gap-2">
 
-                                <div class="flex items-center gap-3">
+                                <div class="flex items-center gap-2.5">
 
-                                    <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-sky-600 text-white shadow-sm">
+                                    <div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-sky-600 text-white shadow-sm">
 
                                         <svg
-                                            class="h-5 w-5"
+                                            class="h-4 w-4"
                                             fill="none"
                                             stroke="currentColor"
-                                            stroke-width="1.8"
+                                            stroke-width="2"
                                             viewBox="0 0 24 24"
                                         >
                                             <path
@@ -217,45 +219,21 @@
 
                                     </div>
 
-                                    <div>
-
-                                        <h3 class="text-sm font-bold text-gray-900">
-                                            Service Components
-                                        </h3>
-
-                                        <p class="mt-0.5 text-[11px] text-gray-500">
-                                            Individual services for {{ $type->name }}
-                                        </p>
-
-                                    </div>
+                                    <h3 class="text-sm font-bold text-gray-900">
+                                        Service Components
+                                    </h3>
 
                                 </div>
 
-                                <span class="rounded-full bg-white px-2 py-1 text-[10px] font-semibold text-sky-700 ring-1 ring-inset ring-sky-200">
+                                <span class="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-sky-700 ring-1 ring-inset ring-sky-200">
                                     Components
                                 </span>
 
                             </div>
 
-                        </div>
-
-
-                        {{-- Components Content --}}
-
-                        <div class="p-4">
-
-                            <p class="text-xs leading-5 text-gray-600">
-                                Manage individual services such as Visa, Air Ticket,
-                                Makkah Hotels, Madinah Hotels, Meals, Transport,
-                                Airport Transfer and Ziyarat.
-                            </p>
-
-
-                            {{-- Manage Components Button --}}
-
                             <a
                                 href="{{ route('service-components.index', $type) }}"
-                                class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-1"
+                                class="flex w-full items-center justify-center gap-2 rounded-lg bg-sky-600 px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-1"
                             >
 
                                 <svg
@@ -292,28 +270,20 @@
 
                         </div>
 
-                    </div>
 
+                        {{-- Packages Box --}}
 
-                    {{-- ========================================= --}}
-                    {{-- PACKAGES BOX --}}
-                    {{-- ========================================= --}}
+                        <div class="rounded-xl border border-indigo-200 bg-indigo-50/60 p-3">
 
-                    <div class="mx-4 mb-4 overflow-hidden rounded-2xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50 to-white shadow-sm">
+                            <div class="mb-2 flex items-center gap-2.5">
 
-                        {{-- Packages Header --}}
-
-                        <div class="border-b border-indigo-100 bg-indigo-50 px-4 py-3">
-
-                            <div class="flex items-center gap-3">
-
-                                <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
+                                <div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-sm">
 
                                     <svg
-                                        class="h-5 w-5"
+                                        class="h-4 w-4"
                                         fill="none"
                                         stroke="currentColor"
-                                        stroke-width="1.8"
+                                        stroke-width="2"
                                         viewBox="0 0 24 24"
                                     >
                                         <path
@@ -325,42 +295,23 @@
 
                                 </div>
 
-                                <div>
-
-                                    <h3 class="text-sm font-bold text-gray-900">
-                                        Packages
-                                    </h3>
-
-                                    <p class="mt-0.5 text-[11px] text-gray-500">
-                                        Create and manage complete {{ $type->name }} packages.
-                                    </p>
-
-                                </div>
+                                <h3 class="text-sm font-bold text-gray-900">
+                                    Packages
+                                </h3>
 
                             </div>
 
-                        </div>
-
-
-                        {{-- Packages Content --}}
-
-                        <div class="p-4">
-
-                            <p class="text-xs leading-5 text-gray-600">
-                                Combine multiple components into ready-made packages for customers.
-                            </p>
-
-                            <div class="mt-4 grid grid-cols-2 gap-2">
+                            <div class="grid grid-cols-2 gap-2">
 
                                 {{-- View Packages --}}
 
                                 <a
                                     href="{{ route('packages.index', $type) }}"
-                                    class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2.5 text-[11px] font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-200 transition hover:bg-indigo-100"
+                                    class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-white px-2.5 py-2 text-sm font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-200 transition hover:bg-indigo-100"
                                 >
 
                                     <svg
-                                        class="h-3.5 w-3.5"
+                                        class="h-4 w-4 flex-shrink-0"
                                         fill="none"
                                         stroke="currentColor"
                                         stroke-width="1.8"
@@ -373,7 +324,7 @@
                                         />
                                     </svg>
 
-                                    View Packages
+                                    View
 
                                 </a>
 
@@ -382,11 +333,11 @@
 
                                 <a
                                     href="{{ route('packages.create', $type) }}"
-                                    class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-2.5 text-[11px] font-semibold text-white transition hover:bg-indigo-700"
+                                    class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-2.5 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
                                 >
 
                                     <svg
-                                        class="h-3.5 w-3.5"
+                                        class="h-4 w-4 flex-shrink-0"
                                         fill="none"
                                         stroke="currentColor"
                                         stroke-width="2"
@@ -414,19 +365,19 @@
                     {{-- EXISTING SERVICE ACTIONS --}}
                     {{-- ========================================= --}}
 
-                    <div class="mt-auto border-t border-gray-100 px-4 py-3">
+                    <div class="mt-auto border-t border-gray-100 bg-gray-50/50 px-4 py-2.5">
 
-                        <div class="grid grid-cols-2 gap-2">
+                        <div class="flex items-center gap-2">
 
                             {{-- Customers --}}
 
                             <a
                                 href="{{ route('services.type', $type->name) }}"
-                                class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-2 text-[11px] font-semibold text-gray-700 transition hover:bg-gray-50"
+                                class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
                             >
 
                                 <svg
-                                    class="h-3.5 w-3.5"
+                                    class="h-4 w-4 flex-shrink-0"
                                     fill="none"
                                     stroke="currentColor"
                                     stroke-width="1.8"
@@ -444,6 +395,32 @@
                             </a>
 
 
+                            {{-- Add Customer Service --}}
+
+                            <a
+                                href="{{ route('services.create', ['service' => $type->name]) }}"
+                                class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-semibold ring-1 ring-inset transition hover:opacity-80 {{ $meta['badge'] }} {{ $meta['ring'] }}"
+                            >
+
+                                <svg
+                                    class="h-4 w-4 flex-shrink-0"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M12 4v16m8-8H4"
+                                    />
+                                </svg>
+
+                                Customer
+
+                            </a>
+
+
                             {{-- Edit --}}
 
                             <button
@@ -456,11 +433,11 @@
                                     status: @js($type->status)
                                 })"
                                 title="Edit service"
-                                class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-2 text-[11px] font-semibold text-gray-600 transition hover:border-sky-200 hover:bg-sky-50 hover:text-sky-700"
+                                class="inline-flex items-center justify-center rounded-lg border border-gray-200 bg-white p-2 text-gray-600 transition hover:border-sky-200 hover:bg-sky-50 hover:text-sky-700"
                             >
 
                                 <svg
-                                    class="h-3.5 w-3.5"
+                                    class="h-4 w-4"
                                     fill="none"
                                     stroke="currentColor"
                                     stroke-width="1.8"
@@ -472,8 +449,6 @@
                                         d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
                                     />
                                 </svg>
-
-                                Edit
 
                             </button>
 
@@ -492,11 +467,11 @@
                                 <button
                                     type="submit"
                                     title="Delete service"
-                                    class="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-2 text-[11px] font-semibold text-gray-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
+                                    class="inline-flex items-center justify-center rounded-lg border border-gray-200 bg-white p-2 text-gray-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
                                 >
 
                                     <svg
-                                        class="h-3.5 w-3.5"
+                                        class="h-4 w-4"
                                         fill="none"
                                         stroke="currentColor"
                                         stroke-width="1.8"
@@ -509,37 +484,9 @@
                                         />
                                     </svg>
 
-                                    Delete
-
                                 </button>
 
                             </form>
-
-
-                            {{-- Add Customer Service --}}
-
-                            <a
-                                href="{{ route('services.create', ['service' => $type->name]) }}"
-                                class="inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-[11px] font-semibold ring-1 ring-inset transition hover:opacity-80 {{ $meta['badge'] }} {{ $meta['ring'] }}"
-                            >
-
-                                <svg
-                                    class="h-3.5 w-3.5"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        d="M12 4v16m8-8H4"
-                                    />
-                                </svg>
-
-                                Add Customer
-
-                            </a>
 
                         </div>
 

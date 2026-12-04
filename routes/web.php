@@ -3,12 +3,14 @@
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DocumentRequirementController;
 use App\Http\Controllers\FlightController;
 use App\Http\Controllers\HotelController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PackageController;
+use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\ServiceComponentController;
@@ -319,14 +321,50 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     /*
     |--------------------------------------------------------------------------
+    | Payment Methods
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get('/payments', [PaymentMethodController::class, 'index'])
+        ->name('payments.index');
+    Route::post('/payment-methods', [PaymentMethodController::class, 'store'])
+        ->name('payment-methods.store');
+    Route::put('/payment-methods/{paymentMethod}', [PaymentMethodController::class, 'update'])
+        ->name('payment-methods.update');
+    Route::patch('/payment-methods/{paymentMethod}/toggle', [PaymentMethodController::class, 'toggleStatus'])
+        ->name('payment-methods.toggle');
+    Route::delete('/payment-methods/{paymentMethod}', [PaymentMethodController::class, 'destroy'])
+        ->name('payment-methods.destroy');
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Document Checklist & Requirements
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get('/documents', [DocumentRequirementController::class, 'index'])
+        ->name('documents.index');
+    Route::post('/document-requirements', [DocumentRequirementController::class, 'store'])
+        ->name('document-requirements.store');
+    Route::put('/document-requirements/{documentRequirement}', [DocumentRequirementController::class, 'update'])
+        ->name('document-requirements.update');
+    Route::get('/document-requirements/{documentRequirement}/download', [DocumentRequirementController::class, 'download'])
+        ->name('document-requirements.download');
+    Route::patch('/document-requirements/{documentRequirement}/toggle', [DocumentRequirementController::class, 'toggleStatus'])
+        ->name('document-requirements.toggle');
+    Route::delete('/document-requirements/{documentRequirement}', [DocumentRequirementController::class, 'destroy'])
+        ->name('document-requirements.destroy');
+
+
+    /*
+    |--------------------------------------------------------------------------
     | Placeholder Pages
     |--------------------------------------------------------------------------
     */
 
     foreach ([
         'bookings',
-        'payments',
-        'documents',
         'follow-ups',
         'reports',
         'settings'

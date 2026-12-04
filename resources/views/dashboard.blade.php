@@ -1,16 +1,8 @@
 <x-admin-layout title="Dashboard">
     <!-- Page header -->
-    <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-            <h1 class="text-2xl font-bold text-gray-900">Welcome back, {{ Auth::user()->name }}!</h1>
-            <p class="mt-1 text-sm text-gray-500">{{ now()->format('l, F j, Y') }}</p>
-        </div>
-        <a href="{{ route('leads.index') }}" class="inline-flex items-center justify-center gap-2 rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2">
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-            New Lead
-        </a>
+    <div class="mb-8">
+        <h1 class="text-2xl font-bold text-gray-900">Welcome back, {{ Auth::user()->name }}!</h1>
+        <p class="mt-1 text-sm text-gray-500">{{ now()->format('l, F j, Y') }}</p>
     </div>
 
     <!-- Stat cards -->
